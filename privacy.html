@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VIPER X - Privacy</title>
+<style>body{margin:0;background:#080414;color:#efe6ff;font:15px/1.65 system-ui,sans-serif}main{max-width:680px;margin:0 auto;padding:28px 18px}h1{letter-spacing:.12em}a{color:#d9b8ff}</style></head>
+<body><main>
+<h1>VIPER X &middot; Privacy</h1>
+<p>VIPER X is a personal-use scanner. This page describes what the software does with data.</p>
+<ul>
+<li><b>Stored in your browser</b> (localStorage on the page where you run it): your settings, badge position, optional passcode, and the last 20 scan results. Clear site data to remove them.</li>
+<li><b>Sent to your VIPER X server</b>: the asset, timeframe and (for paper trades) amount/expiry you choose, plus your passcode as a Bearer header if set. No broker credentials, cookies or account details are read or sent.</li>
+<li><b>Sent to AI providers</b> (OpenRouter and/or Google Gemini) <b>by the server only</b>: a compact summary of public market candles and indicator values. API keys stay on the server.</li>
+<li><b>Server logs</b> (audit log) record scan/action events and provider/model names, never API keys or passcodes. Set a retention routine that suits you.</li>
+<li>No analytics, no advertising, no third-party tracking in this code.</li>
+</ul>
+<p>Signals are informational and are not financial advice. Trading carries risk of loss; no win rate or profit is promised.</p>
+<p><a href="/">Back</a></p>
+</main></body></html>

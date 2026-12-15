@@ -1,0 +1,12 @@
+{
+  "name": "viper-x",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VIPER X - AI market scanner (signal-only, paper trading, guarded demo connector). Zero runtime dependencies.",
+  "type": "module",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/src/index.js",
+    "test": "node --test \"server/test/*.test.js\""
+  }
+}

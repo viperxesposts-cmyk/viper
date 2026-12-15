@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIPER X</title>
+<link rel="icon" href="/viper-x-logo.png">
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#3b0f7a55,transparent),#080414;color:#efe6ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.6}
+  main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+  .hero{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+  .hero img{width:72px;height:72px;border-radius:50%;border:2px solid #b44cff;box-shadow:0 0 22px #b44cffaa}
+  h1{margin:0;font-size:30px;letter-spacing:.14em;text-shadow:0 0 14px #b44cff}
+  h2{font-size:15px;letter-spacing:.08em;color:#d9b8ff;margin:26px 0 8px}
+  .card{background:#ffffff0c;border:1px solid #8f3dff55;border-radius:14px;padding:14px 16px;margin:10px 0}
+  textarea{width:100%;height:96px;background:#00000055;border:1px solid #ffffff2a;border-radius:10px;color:#e9dcff;padding:10px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace}
+  button,a.btn{display:inline-block;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:linear-gradient(135deg,#7a2cff,#b44cff);color:#fff;font-weight:700;text-decoration:none;font-size:13px;margin:4px 6px 4px 0}
+  a.drag{cursor:grab}
+  ol,ul{padding-left:20px;margin:6px 0}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;margin:2px 4px 2px 0;background:#ffffff14;border:1px solid #ffffff22}
+  .ok{border-color:#22e07a99}.off{border-color:#ff3b5c99}
+  small{color:#b7a2dc}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero"><img src="/viper-x-logo.png" alt="VIPER X"><div><h1>VIPER X</h1><small id="sub">AI market scanner &middot; signal-only &middot; paper trading</small></div></div>
+
+  <h2>বুকমার্কলেট / BOOKMARKLET</h2>
+  <div class="card">
+    <p><b>ডেস্কটপ:</b> নিচের বাটনটি বুকমার্ক বারে টেনে আনুন। <b>মোবাইল:</b> কোড কপি করে নতুন বুকমার্কের URL ঘরে বসান।</p>
+    <a id="bm" class="btn drag" href="#">VIPER X</a>
+    <button id="copy" type="button">কোড কপি</button>
+    <textarea id="code" readonly aria-label="bookmarklet code"></textarea>
+    <small>ব্রোকার পেজে গিয়ে বুকমার্কটি চালান। ভাসমান লোগো আসবে: <b>একবার ট্যাপ = স্ক্যান</b>, <b>ডাবল ট্যাপ = সেটিংস</b>, টেনে সরানো যায়। কিছু সাইট বাইরের স্ক্রিপ্ট ব্লক করে (CSP); তখন এটি লোড হবে না।</small>
+  </div>
+
+  <h2>স্ট্যাটাস / STATUS</h2>
+  <div class="card" id="status">লোড হচ্ছে…</div>
+
+  <h2>পরীক্ষা / TRY HERE</h2>
+  <div class="card">
+    <p>ব্রোকার ছাড়াই এই পেজে ওভারলে চালিয়ে দেখুন (আসল সার্ভার-সাইড স্ক্যান চলবে; কোনো অর্ডার যাবে না)।</p>
+    <button id="try" type="button">ওভারলে চালু করুন</button>
+  </div>
+
+  <h2>জানা দরকার / IMPORTANT</h2>
+  <div class="card">
+    <ul>
+      <li>সিগন্যাল <b>গ্যারান্টি নয়</b>। কোনো জয়ের হার বা লাভের প্রতিশ্রুতি নেই। কনফিডেন্স হলো মডেলের অ্যাসেসমেন্ট স্কোর, জেতার সম্ভাবনা নয়।</li>
+      <li>ডিফল্ট মোড <b>ম্যানুয়াল</b> (বট কিছু সাবমিট করে না)। <b>পেপার</b> মোড শুধু সিমুলেশন। লাইভ ট্রেডিং বন্ধ।</li>
+      <li>ডেমো কানেক্টর কেবল অফিসিয়ালি সাপোর্টেড ও যাচাইকৃত ইন্টিগ্রেশন থাকলে চালু হয়। নেই বলে এখন বন্ধ।</li>
+      <li>NO TRADE একটি বৈধ ফলাফল: ডেটা পুরনো/অসম্পূর্ণ, ভোলাটিলিটি সীমার বাইরে, বা প্রোভাইডাররা একমত না হলে এটাই আসে।</li>
+      <li>এটি Quotex-এর সাথে যুক্ত বা অনুমোদিত কোনো পণ্য নয়। <a href="/privacy.html" style="color:#d9b8ff">Privacy</a></li>
+    </ul>
+  </div>
+</main>
+<script>
+(function () {
+  var origin = location.origin;
+  var code = "javascript:(function(){var s=document.createElement('script');s.src='" + origin + "/loader.js?'+Date.now();document.documentElement.appendChild(s)})();";
+  document.getElementById('code').value = code;
+  document.getElementById('bm').setAttribute('href', code);
+  document.getElementById('bm').addEventListener('click', function (e) { e.preventDefault(); alert('এই বাটনটি বুকমার্ক বারে টেনে আনুন (Drag to bookmarks bar).'); });
+  document.getElementById('copy').addEventListener('click', function () {
+    var ta = document.getElementById('code'); ta.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).catch(function () { document.execCommand('copy'); });
+    this.textContent = 'কপি হয়েছে';
+  });
+  document.getElementById('try').addEventListener('click', function () {
+    var s = document.createElement('script'); s.src = '/loader.js?' + Date.now(); document.documentElement.appendChild(s);
+  });
+  var box = document.getElementById('status');
+  function pill(text, ok) { var s = document.createElement('span'); s.className = 'pill ' + (ok ? 'ok' : 'off'); s.textContent = text; return s; }
+  fetch('/api/status').then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); }).then(function (o) {
+    box.textContent = '';
+    if (o.s === 401) { box.textContent = 'সার্ভার চালু আছে (পাসকোড প্রয়োজন, তাই বিস্তারিত স্ট্যাটাস লুকানো)।'; return; }
+    var j = o.j;
+    var ai = j.ai.providers;
+    box.appendChild(pill('OpenRouter: ' + (ai.openrouter.configured ? ai.openrouter.model : 'not configured'), ai.openrouter.configured));
+    box.appendChild(pill('Gemini: ' + (ai.gemini.configured ? ai.gemini.model : 'not configured'), ai.gemini.configured));
+    box.appendChild(pill('Market data: ' + (j.market.configured ? j.market.source : 'not configured'), j.market.configured));
+    box.appendChild(document.createElement('br'));
+    box.appendChild(pill('AI mode: ' + j.ai.mode + ' (' + j.ai.primary + ' → ' + j.ai.backup + ')', true));
+    box.appendChild(pill('Manual: on', true));
+    box.appendChild(pill('Paper: on', true));
+    box.appendChild(pill('Demo connector: ' + (j.modes.demo ? 'on' : 'unavailable'), j.modes.demo));
+    box.appendChild(pill('Live: disabled', true));
+  }).catch(function () { box.textContent = 'স্ট্যাটাস লোড করা যায়নি।'; });
+})();
+</script>
+</body>
+</html>
